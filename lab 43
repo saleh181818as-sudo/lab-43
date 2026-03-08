@@ -1,0 +1,15 @@
+import numpy as np
+from scipy import stats
+
+dist = stats.norm(0, 1)
+
+p = dist.cdf(1) - dist.cdf(-1)
+
+q = dist.ppf(0.95)
+
+s = dist.rvs(100000)
+mc = np.mean((s >= -1) & (s <= 1))
+
+print(p)
+print(q)
+print(mc)
